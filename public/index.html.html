@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СТИ - Измерение скорости интернета</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <h1>🚀 Скорость твоего интернета</h1>
+        <button id="themeToggle" class="theme-toggle">🌙</button>
+      </div>
+      <p class="subtitle">Проверьте скорость вашего интернета</p>
+    </header>
+
+    <main>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="test">Тест скорости</button>
+        <button class="tab-btn" data-tab="history">История</button>
+      </div>
+
+      <div class="tab-content active" id="test-tab">
+        <div class="speed-card">
+          <div class="test-area">
+            <div class="loading-animation" id="loadingAnimation">
+              <div class="spinner"></div>
+            </div>
+            
+            <div class="progress-container">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <button id="startBtn" class="test-button">
+              <span id="buttonText">Начать тест</span>
+            </button>
+          </div>
+
+          <div class="results" id="results">
+            <div class="result-item">
+              <span class="result-label">📥 Загрузка</span>
+              <span class="result-value" id="downloadSpeed">0 Мбит/с</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">📤 Выгрузка</span>
+              <span class="result-value" id="uploadSpeed">0 Мбит/с</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">📡 Пинг</span>
+              <span class="result-value" id="ping">0 мс</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">⏱️ Время</span>
+              <span class="result-value" id="duration">0 сек</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">📊 Статус</span>
+              <span class="result-value" id="status">Готов</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="speedChart"></canvas>
+        </div>
+
+        <div class="info-cards">
+          <div class="info-card">
+            <h3>💡 Как это работает?</h3>
+            <p>Мы загружаем и выгружаем тестовые данные через наш сервер, чтобы точно измерить скорость вашего интернета.</p>
+          </div>
+          <div class="info-card">
+            <h3>🏆 Сравнение с провайдерами</h3>
+            <div class="providers-comparison" id="providersComparison">
+              <p>Пройдите тест, чтобы сравнить результаты</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="history-tab">
+        <div class="history-card">
+          <h3>История тестов</h3>
+          <div class="history-list" id="historyList">
+            <p>Пока нет результатов тестов</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>© 2025 Скорость твоего интернета | Создано командой Хакетон</p>
+    </footer>
+  </div>
+
+  <!-- Исправленная ссылка: убраны пробелы -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
